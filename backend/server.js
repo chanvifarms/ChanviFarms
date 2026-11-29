@@ -255,6 +255,6 @@ app.get("/", (req, res) => {
 })
 
 app.listen(port, () => {
-    console.log(`server started on https://chanvifarms-site-backend.onrender.com`)
+    console.log(`Server listening on port ${port}`)
 })
 

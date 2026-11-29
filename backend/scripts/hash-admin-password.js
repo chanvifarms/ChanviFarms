@@ -1,6 +1,6 @@
 // Usage: npm run hash-admin-password -- "your new password"
 // Prints a bcrypt hash to put in ADMIN_ACCOUNTS as email:hash
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 
 const password = process.argv[2];
 if (!password || password.length < 10) {

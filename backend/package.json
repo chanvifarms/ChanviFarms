@@ -8,15 +8,13 @@
     "server": "nodemon server.js",
     "hash-admin-password": "node scripts/hash-admin-password.js",
     "seed-tiffins": "node scripts/seed-tiffins.js",
-    "start": "node server.js"
+    "start": "node server.js",
+    "build": "echo \"No build step needed\""
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@stripe/react-stripe-js": "^2.7.3",
-    "@stripe/stripe-js": "^4.1.0",
-    "bcrypt": "^5.1.1",
-    "body-parser": "^1.20.2",
+    "bcryptjs": "^2.4.3",
     "cloudinary": "^2.5.1",
     "compression": "^1.7.5",
     "cors": "^2.8.5",
@@ -27,13 +25,12 @@
     "mongoose": "^8.4.4",
     "multer": "^1.4.5-lts.1",
     "razorpay": "^2.9.6",
-    "stripe": "^16.6.0",
     "validator": "^13.12.0"
   },
   "devDependencies": {
     "nodemon": "^3.1.10"
   },
-  "allowScripts": {
-    "bcrypt@5.1.1": true
+  "engines": {
+    "node": ">=18"
   }
 }
