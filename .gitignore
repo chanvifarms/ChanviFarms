@@ -1,0 +1,18 @@
+# Dependencies & builds
+node_modules/
+dist/
+build/
+
+# Environment files (keep the .env.example files)
+.env
+.env.*
+!.env.example
+
+# Local-only files
+LOCAL_ADMIN_LOGIN.txt
+.claude/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,126 @@
+/* ===== Long-form legal page (shared look with Privacy.css) ===== */
+.terms-container {
+  max-width: 860px;
+  margin: 120px auto 80px;
+}
+
+.terms-container .legal-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.terms-container .legal-eyebrow {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  background: var(--brand-100);
+  color: var(--brand-700);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.terms-container .legal-header h1 {
+  margin-top: 12px;
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  color: var(--text);
+}
+
+.terms-container .last-updated {
+  margin-top: 8px;
+  color: var(--text-subtle);
+  font-size: 0.9rem;
+}
+
+.terms-container .legal-content {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  padding: clamp(22px, 5vw, 48px);
+}
+
+.terms-container .legal-section {
+  max-width: 70ch;
+  margin: 0 auto;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.terms-container .legal-section:first-child {
+  padding-top: 0;
+}
+
+.terms-container .legal-section h2 {
+  font-size: 1.2rem;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.terms-container .legal-section p,
+.terms-container .legal-section li {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.terms-container .legal-section ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.terms-container .legal-section li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.terms-container .legal-section li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 0.7em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand-400);
+}
+
+.terms-container .legal-footer {
+  max-width: 70ch;
+  margin: 24px auto 0;
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: var(--brand-50);
+  border: 1px solid var(--brand-100);
+}
+
+.terms-container .legal-footer p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.terms-container .legal-footer p:first-child {
+  color: var(--brand-700);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+@media (max-width: 600px) {
+  .terms-container {
+    margin-top: 100px;
+    margin-bottom: 48px;
+  }
+
+  .terms-container .legal-content {
+    border-radius: var(--radius-lg);
+  }
+
+  .terms-container .legal-section {
+    padding: 18px 0;
+  }
+}

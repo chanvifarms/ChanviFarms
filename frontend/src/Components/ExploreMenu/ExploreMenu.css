@@ -1,0 +1,179 @@
+.explore-menu {
+  padding: 64px 0;
+  width: 100%;
+}
+
+.explore-menu-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.explore-eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: var(--brand-50);
+  color: var(--brand-600);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.explore-menu-header h1 {
+  color: var(--text);
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  font-weight: 700;
+}
+
+.explore-menu-header h1 strong {
+  color: var(--brand-500);
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.category-card-wrap {
+  display: flex;
+}
+
+.category-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out);
+}
+
+.category-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--brand-200);
+}
+
+/* ImageLoader wrapper */
+.image-loader {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.image-loader.skeleton {
+  border-radius: 0;
+}
+
+.category-image {
+  position: relative;
+  height: 210px;
+  overflow: hidden;
+}
+
+.category-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity var(--dur-slow) var(--ease-out), transform 0.6s var(--ease-out);
+}
+
+.category-card:hover .category-image img {
+  transform: scale(1.06);
+}
+
+.category-content {
+  padding: 20px 22px 24px;
+  flex-grow: 1;
+}
+
+.category-content h2 {
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.category-content p {
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 1200px) {
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .explore-menu {
+    padding: 48px 0;
+  }
+
+  .categories-grid {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .explore-menu {
+    padding: 36px 0;
+  }
+
+  .category-image {
+    height: 180px;
+  }
+}
+
+/* Clickable category card (Organic Tiffins) */
+.category-card--link {
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.category-card--link:focus-visible {
+  outline: 3px solid var(--brand-600);
+  outline-offset: 3px;
+}
+
+.category-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--brand-700) 0%, var(--brand-500) 65%, #e9b949 140%);
+  color: #fff8e7;
+  font-size: 3.4rem;
+}
+
+.category-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-weight: 600;
+  color: var(--brand-600);
+}
+
+.category-card--link:hover .category-link i {
+  transform: translateX(3px);
+}
+
+.category-link i {
+  transition: transform 0.2s ease;
+}

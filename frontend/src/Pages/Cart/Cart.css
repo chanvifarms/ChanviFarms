@@ -1,0 +1,15 @@
+/* Cart page shell — component styles live in Components/CartComponent/CartComponent.css */
+.cart {
+  margin: 120px auto 80px;
+  max-width: 1200px;
+  padding: 0 4px;
+  animation: fadeIn var(--dur-slow) var(--ease-out);
+}
+
+@media (max-width: 768px) {
+  .cart {
+    margin-top: 100px;
+    margin-bottom: 48px;
+    padding: 0;
+  }
+}

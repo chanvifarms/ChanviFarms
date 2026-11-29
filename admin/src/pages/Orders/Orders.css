@@ -1,0 +1,809 @@
+/* =========================================================
+   Orders page (all rules scoped to .orders-container)
+   ========================================================= */
+.orders-container {
+    --st-bg: var(--surface-2);
+    --st-fg: var(--text-muted);
+}
+
+/* status colour tokens, reused by chips, selects and card accents */
+.orders-container .pending,
+.orders-container .status-pending,
+.orders-container [data-status="pending"] { --st-bg: var(--accent-50); --st-fg: var(--accent-700); }
+.orders-container .confirmed,
+.orders-container .status-confirmed,
+.orders-container [data-status="confirmed"],
+.orders-container .status-processing,
+.orders-container [data-status="processing"] { --st-bg: var(--info-50); --st-fg: var(--info-700); }
+.orders-container .packing,
+.orders-container .status-packing,
+.orders-container [data-status="packing"] { --st-bg: var(--violet-50); --st-fg: var(--violet-700); }
+.orders-container .out-for-delivery,
+.orders-container .status-out-for-delivery,
+.orders-container [data-status="out-for-delivery"] { --st-bg: var(--teal-50); --st-fg: var(--teal-700); }
+.orders-container .delivered,
+.orders-container .status-delivered,
+.orders-container [data-status="delivered"] { --st-bg: var(--brand-50); --st-fg: var(--brand-700); }
+.orders-container .cancelled,
+.orders-container .status-cancelled,
+.orders-container [data-status="cancelled"] { --st-bg: var(--danger-50); --st-fg: var(--danger-700); }
+
+/* ---------- Header ---------- */
+.orders-header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    padding: clamp(14px, 2vw, 20px);
+    margin-bottom: 20px;
+}
+
+.header-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1 1 420px;
+    min-width: 0;
+    flex-wrap: wrap;
+}
+
+.orders-container .search-bar {
+    position: relative;
+    flex: 1 1 260px;
+    max-width: 460px;
+    min-width: 0;
+}
+
+.orders-container .search-bar .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    pointer-events: none;
+}
+
+.orders-container .search-bar .input {
+    padding-left: 38px;
+}
+
+.total-orders {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--brand-50);
+    border: 1px solid var(--brand-100);
+    white-space: nowrap;
+}
+
+.order-count-label {
+    font-size: 0.8rem;
+    color: var(--brand-700);
+}
+
+.order-count-number {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--brand-700);
+}
+
+.order-count-total {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* ---------- Filters ---------- */
+.filters-row {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.filters-left {
+    min-width: 0;
+}
+
+.status-filter-chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+}
+
+.status-filter-chips::-webkit-scrollbar {
+    display: none;
+}
+
+.status-chip {
+    flex-shrink: 0;
+    padding: 7px 14px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms var(--ease-out);
+}
+
+.status-chip:hover {
+    border-color: var(--brand-200);
+    color: var(--text);
+}
+
+.status-chip:active {
+    transform: scale(.96);
+}
+
+.status-chip.active {
+    background: var(--st-bg);
+    color: var(--st-fg);
+    border-color: currentColor;
+}
+
+.status-chip.all.active {
+    background: var(--brand-500);
+    border-color: var(--brand-500);
+    color: #fff;
+}
+
+.filters-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.date-filter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.date-filter span {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.date-filter .input {
+    width: auto;
+    min-width: 0;
+    max-width: 170px;
+}
+
+.payment-filter .select,
+.status-filter .select {
+    width: auto;
+    min-width: 150px;
+}
+
+/* ---------- Order cards ---------- */
+.orders-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr));
+    gap: 16px;
+}
+
+.order-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    animation: fade-up 260ms var(--ease-out) backwards;
+    transition: box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.order-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--st-fg);
+    opacity: .7;
+}
+
+.order-card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--brand-100);
+}
+
+.order-card[data-status="pending"] {
+    border-color: #f7d9a3;
+}
+
+.order-status-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px 12px 20px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+}
+
+.order-id-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.order-id {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+.order-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.whatsapp-button,
+.delete-button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms var(--ease-out);
+}
+
+.whatsapp-button:hover {
+    color: #fff;
+    background: var(--brand-500);
+    border-color: var(--brand-500);
+}
+
+.delete-button:hover {
+    color: #fff;
+    background: var(--danger-500);
+    border-color: var(--danger-500);
+}
+
+.whatsapp-button:active,
+.delete-button:active {
+    transform: scale(.94);
+}
+
+/* per-order status select styled as a coloured pill */
+.status-select-wrapper {
+    position: relative;
+}
+
+.status-select-wrapper .status-select {
+    appearance: none;
+    min-height: 34px;
+    padding: 6px 32px 6px 14px;
+    border-radius: 99px;
+    border: 1px solid transparent;
+    background: var(--st-bg);
+    color: var(--st-fg);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: box-shadow 150ms ease, filter 150ms ease;
+}
+
+.status-select-wrapper .status-select:hover:not(:disabled) {
+    filter: brightness(.97);
+    border-color: currentColor;
+}
+
+.status-select-wrapper .status-select:focus {
+    outline: none;
+    box-shadow: var(--ring);
+}
+
+.status-select-wrapper .status-select:disabled {
+    cursor: default;
+}
+
+.status-select-wrapper .status-select option {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.select-arrow {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.7rem;
+    pointer-events: none;
+    color: var(--text-muted);
+}
+
+.order-content {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px 16px 16px 20px;
+}
+
+.order-items-grid {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.item-card {
+    flex-shrink: 0;
+    width: 76px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.item-image-container {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+}
+
+.product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.item-card .item-quantity {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    padding: 1px 6px;
+    border-radius: 99px;
+    background: rgba(23, 35, 27, .78);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.item-card .item-name {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.order-details-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.customer-info .customer-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+}
+
+.address-details p {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.45;
+}
+
+.location-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.location-info svg {
+    color: var(--danger-500);
+    flex-shrink: 0;
+}
+
+.location-info span {
+    flex: 1 1 160px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.map-button {
+    padding: 4px 10px;
+    border-radius: 99px;
+    border: 1px solid var(--brand-200);
+    background: var(--surface);
+    color: var(--brand-700);
+    font-size: 0.78rem;
+    font-weight: 500;
+    transition: background-color 150ms ease;
+}
+
+.map-button:hover {
+    background: var(--brand-50);
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.phone-number {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text);
+}
+
+.phone-number i {
+    color: var(--brand-500);
+    font-size: 0.8rem;
+}
+
+.contact-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms var(--ease-out);
+}
+
+.contact-btn:hover {
+    background: var(--surface-2);
+    border-color: var(--brand-200);
+}
+
+.contact-btn:active {
+    transform: scale(.97);
+}
+
+.contact-btn.call {
+    color: var(--info-700);
+}
+
+.contact-btn.whatsapp {
+    color: var(--brand-600);
+}
+
+.contact-btn.whatsapp:hover {
+    background: var(--brand-500);
+    border-color: var(--brand-500);
+    color: #fff;
+}
+
+.order-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+}
+
+.items-summary {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.payment-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.payment-method {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.payment-badge {
+    padding: 2px 10px;
+    border-radius: 99px;
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+
+.payment-badge.cod {
+    background: var(--accent-50);
+    color: var(--accent-700);
+}
+
+.payment-badge.online,
+.payment-badge.upi {
+    background: var(--info-50);
+    color: var(--info-700);
+}
+
+.payment-badge.whatsapp_pay {
+    background: var(--brand-50);
+    color: var(--brand-700);
+}
+
+.order-date {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.order-card .total-amount {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.order-card .total-amount .amount {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Dialogs ---------- */
+.orders-container .cancel-dialog,
+.orders-container .delete-dialog {
+    max-width: 480px;
+    padding: 0;
+}
+
+.cancel-dialog-header,
+.delete-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.orders-container .modal .cancel-dialog-header h3,
+.orders-container .modal .delete-dialog-header h3 {
+    margin: 0;
+}
+
+.close-button {
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+.order-summary-section {
+    padding: 16px 20px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+}
+
+.customer-details .customer-name {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.customer-details .customer-phone {
+    font-size: 0.88rem;
+}
+
+.order-items {
+    margin-top: 12px;
+}
+
+.order-items h4 {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 160px;
+    overflow-y: auto;
+}
+
+.item-row {
+    display: flex;
+    gap: 6px;
+    font-size: 0.88rem;
+}
+
+.item-row .item-name {
+    color: var(--text);
+    font-weight: 500;
+}
+
+.item-row .item-size,
+.item-row .item-quantity {
+    color: var(--text-muted);
+}
+
+.order-summary-section .total-amount {
+    margin-top: 10px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.cancel-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 20px 20px;
+}
+
+.cancel-form label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text);
+}
+
+.cancel-form .required {
+    color: var(--danger-500);
+    margin-right: 2px;
+}
+
+.cancel-form .textarea.error {
+    border-color: #f3c6c7;
+}
+
+.cancel-form .error-message {
+    font-size: 0.8rem;
+    color: var(--danger-700);
+}
+
+.cancel-note p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--brand-50);
+    color: var(--brand-700) !important;
+    font-size: 0.85rem;
+}
+
+.whatsapp-icon {
+    flex-shrink: 0;
+    font-size: 1rem;
+}
+
+.cancel-actions,
+.delete-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.delete-dialog-content {
+    padding: 20px;
+    text-align: center;
+}
+
+.delete-dialog-content .modal-icon {
+    margin: 0 auto 12px;
+}
+
+.order-info {
+    margin: 14px 0;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.order-info p {
+    color: var(--text) !important;
+}
+
+.warning-text {
+    font-size: 0.85rem;
+    color: var(--danger-700) !important;
+}
+
+.delete-dialog-actions {
+    padding: 0 20px 20px;
+    margin-top: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (min-width: 1200px) {
+    .filters-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .filters-left {
+        flex: 1;
+    }
+}
+
+@media (max-width: 640px) {
+    .header-left {
+        flex-basis: 100%;
+    }
+    .orders-container .search-bar {
+        max-width: none;
+        flex-basis: 100%;
+    }
+    .total-orders {
+        width: 100%;
+        justify-content: center;
+    }
+    .filters-right > * {
+        flex: 1 1 100%;
+    }
+    .date-filter .input {
+        flex: 1 1 120px;
+        max-width: none;
+    }
+    .payment-filter .select,
+    .status-filter .select,
+    .sort-button {
+        width: 100%;
+    }
+    .cancel-actions .btn,
+    .delete-dialog-actions .btn {
+        flex: 1 1 auto;
+    }
+}

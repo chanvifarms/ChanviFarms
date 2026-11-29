@@ -1,0 +1,164 @@
+/* ===== Long-form legal page (shared look with Terms.css) ===== */
+.privacy-container {
+  max-width: 860px;
+  margin: 120px auto 80px;
+}
+
+.privacy-container .legal-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.privacy-container .legal-eyebrow {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  background: var(--brand-100);
+  color: var(--brand-700);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.privacy-container .legal-header h1 {
+  margin-top: 12px;
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  color: var(--text);
+}
+
+.privacy-container .last-updated {
+  margin-top: 8px;
+  color: var(--text-subtle);
+  font-size: 0.9rem;
+}
+
+.privacy-container .legal-content {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  padding: clamp(22px, 5vw, 48px);
+}
+
+.privacy-container .legal-intro {
+  max-width: 70ch;
+  margin: 0 auto;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.privacy-container .legal-intro p {
+  color: var(--text);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.privacy-container .legal-intro p + p {
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.privacy-container .legal-section {
+  max-width: 70ch;
+  margin: 0 auto;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.privacy-container .legal-section h2,
+.privacy-container .legal-footer h2 {
+  font-size: 1.2rem;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.privacy-container .legal-section h3 {
+  font-size: 1.02rem;
+  color: var(--text);
+  margin: 16px 0 6px;
+}
+
+.privacy-container .legal-section p,
+.privacy-container .legal-section li {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.privacy-container .legal-section p + p,
+.privacy-container .legal-section p + ul,
+.privacy-container .legal-section ul + p {
+  margin-top: 12px;
+}
+
+.privacy-container .legal-section strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.privacy-container .legal-section ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.privacy-container .legal-section li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.privacy-container .legal-section li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 0.7em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand-400);
+}
+
+.privacy-container .legal-footer {
+  max-width: 70ch;
+  margin: 24px auto 0;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: var(--brand-50);
+  border: 1px solid var(--brand-100);
+}
+
+.privacy-container .legal-footer p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.privacy-container .contact-details {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.privacy-container .contact-details strong {
+  color: var(--brand-700);
+}
+
+@media (max-width: 600px) {
+  .privacy-container {
+    margin-top: 100px;
+    margin-bottom: 48px;
+  }
+
+  .privacy-container .legal-content {
+    border-radius: var(--radius-lg);
+  }
+
+  .privacy-container .legal-section {
+    padding: 18px 0;
+  }
+}

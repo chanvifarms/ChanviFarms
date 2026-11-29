@@ -1,0 +1,791 @@
+/* ================= About (matches site tokens in index.css) ================= */
+.ab {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 110px 0 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 88px;
+}
+
+.ab h2 {
+  font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+  color: var(--text);
+}
+
+.ab p {
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* ---------- Shared bits ---------- */
+.ab-eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: var(--brand-50);
+  color: var(--brand-600);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ab-eyebrow--light {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+
+.ab-head {
+  max-width: 640px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+
+.ab-head p {
+  margin-top: 10px;
+}
+
+.ab-icon {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--brand-50);
+  color: var(--brand-600);
+  font-size: 1.15rem;
+}
+
+.ab-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--brand-600);
+  text-decoration: none;
+}
+
+.ab-link i {
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.ab-link:hover i {
+  transform: translateX(3px);
+}
+
+/* ---------- Photos ---------- */
+.ab-photo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.ab-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ab-photo--placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.14), transparent 45%),
+    linear-gradient(135deg, var(--brand-700) 0%, var(--brand-500) 70%, #e9b949 150%);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.ab-photo--placeholder i {
+  font-size: 2.8rem;
+}
+
+.ab-photo--placeholder span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+/* ---------- Hero ---------- */
+.ab-hero {
+  position: relative;
+  padding: 72px 32px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  text-align: center;
+  color: #fff;
+  /* --ab-hero-photo is set inline from About.jsx (rooftop photo) */
+  /* Neutral shade (not green) so the photo keeps its real colours;
+     darker only behind the text for readability */
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 50%, rgba(0, 0, 0, 0.42), transparent 75%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.32)),
+    var(--ab-hero-photo, none) center 40% / cover no-repeat,
+    linear-gradient(150deg, var(--brand-800), var(--brand-600) 60%, var(--brand-500));
+  box-shadow: var(--shadow-lg);
+  animation: fadeUp var(--dur-slow) var(--ease-out) both;
+}
+
+.ab-hero h1,
+.ab-hero p {
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+}
+
+.ab-hero-inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.ab-hero h1 {
+  font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+  color: #fff;
+}
+
+.ab-hero h1 span {
+  color: var(--accent-400);
+}
+
+.ab-hero p {
+  margin-top: 14px;
+  font-size: 1.08rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.ab-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.ab-hero-actions a {
+  text-decoration: none;
+}
+
+.ab .ab-btn-light {
+  background: #fff;
+  color: var(--brand-700);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.ab-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #fff;
+  font-weight: 600;
+}
+
+.ab-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-2px);
+}
+
+.ab .ab-hero-address {
+  margin-top: 24px;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.ab-hero-address i {
+  margin-right: 6px;
+  color: var(--accent-400);
+}
+
+/* ---------- Split (story / mission) ---------- */
+.ab-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.ab-split-media {
+  height: 100%;
+  min-height: 380px;
+  display: flex;
+}
+
+.ab-split-media .ab-photo {
+  box-shadow: var(--shadow-md);
+}
+
+.ab-split--reverse .ab-split-media {
+  order: 2;
+}
+
+/* Portrait store-entrance photo: taller frame, keep the signboard in view */
+.ab-split-media--portrait {
+  min-height: 520px;
+}
+
+.ab-photo--entrance img {
+  object-position: 50% 32%;
+}
+
+/* Produce card: shelves photo, show the middle shelves */
+.ab-offer-wrap:first-child .ab-offer-photo img {
+  object-position: 50% 45%;
+}
+
+
+.ab-split-text p {
+  margin-top: 14px;
+}
+
+.ab-values {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.ab-values li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ab-values i {
+  color: var(--brand-500);
+}
+
+.ab-inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.ab-inline-actions a {
+  text-decoration: none;
+}
+
+.ab-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--brand-200);
+  background: var(--surface);
+  color: var(--brand-700);
+  font-weight: 600;
+}
+
+.ab-btn-outline:hover {
+  border-color: var(--brand-400);
+  transform: translateY(-2px);
+}
+
+.ab-btn-outline .fa-whatsapp {
+  color: #25d366;
+  font-size: 1.1rem;
+}
+
+/* ---------- What we offer ---------- */
+.ab-offer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.ab-offer-wrap {
+  display: flex;
+}
+
+.ab-offer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+}
+
+.ab-offer:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.ab-offer .ab-offer-photo {
+  min-height: 240px;
+  height: 240px;
+  border-radius: 0;
+}
+
+.ab-offer-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 26px 28px 28px;
+}
+
+.ab-offer-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--brand-600);
+}
+
+.ab-offer h3 {
+  margin-top: 8px;
+  font-size: 1.35rem;
+}
+
+.ab-offer p {
+  margin-top: 10px;
+}
+
+.ab-offer ul {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 22px;
+}
+
+.ab-offer li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+}
+
+.ab-offer li i {
+  font-size: 0.8rem;
+  color: var(--brand-500);
+}
+
+.ab-offer .ab-link {
+  margin-top: auto;
+}
+
+/* ---------- Steps ---------- */
+.ab-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  counter-reset: none;
+}
+
+.ab-step {
+  position: relative;
+  padding: 28px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.ab-step-num {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--brand-100);
+}
+
+.ab-step h3 {
+  margin-top: 16px;
+  font-size: 1.12rem;
+}
+
+.ab-step p {
+  margin-top: 8px;
+  font-size: 0.95rem;
+}
+
+/* ---------- Why choose us ---------- */
+.ab-why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.ab-why {
+  display: flex;
+  gap: 16px;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out);
+}
+
+.ab-why:hover {
+  transform: translateY(-4px);
+  border-color: var(--brand-200);
+  box-shadow: var(--shadow-md);
+}
+
+.ab-why h3 {
+  font-size: 1.05rem;
+}
+
+.ab-why p {
+  margin-top: 4px;
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+/* ---------- Stats ---------- */
+.ab-stats {
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(circle at 90% 10%, rgba(245, 158, 11, 0.22), transparent 40%),
+    linear-gradient(135deg, var(--brand-700), var(--brand-500));
+  box-shadow: var(--shadow-lg);
+}
+
+.ab-stats-inner {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 40px 24px;
+}
+
+.ab-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  text-align: center;
+}
+
+.ab-stat + .ab-stat {
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.ab-stat i {
+  font-size: 1.2rem;
+  color: var(--accent-400);
+}
+
+.ab-stat strong {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 1.1;
+}
+
+.ab-stat span {
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ---------- Team (original section) ---------- */
+.ab .team-section .section-head {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.ab .team-section .section-head h2 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-600);
+}
+
+.ab .team-section .section-head h3 {
+  margin-top: 8px;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--text);
+}
+
+.ab .team-members {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.ab .team-member {
+  width: 220px;
+  padding: 28px 22px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+}
+
+.ab .team-member:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.ab .member-image {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand-600), var(--brand-400));
+  color: #fff;
+  font-size: 1.7rem;
+  box-shadow: 0 6px 16px rgba(31, 111, 67, 0.25);
+}
+
+.ab .team-member h4 {
+  font-size: 1.05rem;
+}
+
+.ab .team-member p {
+  margin-top: 4px;
+  font-size: 0.9rem;
+}
+
+/* ---------- Reviews ---------- */
+.ab-reviews {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.ab-review {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 26px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.ab-quote {
+  font-size: 1.4rem;
+  color: var(--brand-200);
+}
+
+.ab-review p {
+  margin: 12px 0 20px;
+  font-size: 0.97rem;
+}
+
+.ab-reviewer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.ab-avatar {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--brand-50);
+  color: var(--brand-700);
+  font-weight: 700;
+}
+
+.ab-reviewer h3 {
+  font-size: 0.98rem;
+}
+
+.ab-rating {
+  display: flex;
+  gap: 2px;
+  margin-top: 2px;
+  font-size: 0.8rem;
+  color: var(--accent-500);
+}
+
+/* ---------- Instagram + visit ---------- */
+.ab-cta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.ab-cta-wrap {
+  display: flex;
+}
+
+.ab-cta {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 26px 28px;
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+}
+
+.ab-cta h3 {
+  font-size: 1.15rem;
+}
+
+.ab-cta p {
+  margin-top: 4px;
+  font-size: 0.95rem;
+}
+
+.ab-cta-icon {
+  flex-shrink: 0;
+  font-size: 2rem;
+}
+
+.ab-cta--insta {
+  color: #fff;
+  background: linear-gradient(135deg, #833ab4, #e1306c 55%, #f77737);
+  box-shadow: var(--shadow-md);
+}
+
+.ab-cta--insta:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.ab-cta--insta h3,
+.ab-cta--insta p {
+  color: #fff;
+}
+
+.ab-cta-arrow {
+  margin-left: auto;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.ab-cta--insta:hover .ab-cta-arrow {
+  transform: translateX(4px);
+}
+
+.ab-cta--visit {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.ab-cta--visit .ab-cta-icon {
+  color: var(--brand-500);
+}
+
+.ab .ab-cta-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ab-cta-links a {
+  color: var(--brand-600);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ab-cta-links a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .ab {
+    gap: 72px;
+  }
+
+  .ab-why-grid,
+  .ab-reviews {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .ab-split {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .ab-split-media,
+  .ab-split--reverse .ab-split-media {
+    order: 0;
+    min-height: 280px;
+  }
+
+  .ab-split-media--portrait {
+    min-height: 420px;
+  }
+
+  .ab-offer-grid,
+  .ab-steps,
+  .ab-cta-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .ab {
+    padding: 96px 0 56px;
+    gap: 56px;
+  }
+
+  .ab-hero {
+    padding: 52px 20px;
+    border-radius: var(--radius-lg);
+  }
+
+  .ab-why-grid,
+  .ab-reviews,
+  .ab-values {
+    grid-template-columns: 1fr;
+  }
+
+  .ab-stats-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 32px 20px;
+  }
+
+  .ab-stat + .ab-stat {
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    padding-top: 24px;
+  }
+
+  .ab-offer-body {
+    padding: 22px;
+  }
+
+  .ab-cta {
+    padding: 22px;
+  }
+}

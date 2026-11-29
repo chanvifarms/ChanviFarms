@@ -1,0 +1,157 @@
+.contact-container {
+  max-width: 1100px;
+  margin: 120px auto 80px;
+}
+
+.contact-hero {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.contact-eyebrow {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  background: var(--brand-100);
+  color: var(--brand-700);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.contact-hero h1 {
+  margin-top: 12px;
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  color: var(--text);
+}
+
+.contact-hero p {
+  max-width: 52ch;
+  margin: 10px auto 0;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.contact-container .contact-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+/* 4 cards: 2x2 on tablets, one row on wide screens */
+@media (min-width: 600px) {
+  .contact-container .contact-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .contact-container .contact-cards {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.contact-card-wrap {
+  display: flex;
+}
+
+.contact-container .contact-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 28px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out);
+}
+
+.contact-container .contact-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--brand-200);
+}
+
+.contact-container .contact-card:focus-visible {
+  border-radius: var(--radius-xl);
+}
+
+.contact-container .icon-container {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-lg);
+  display: grid;
+  place-items: center;
+  background: var(--brand-50);
+  color: var(--brand-600);
+  font-size: 1.4rem;
+  transition: transform var(--dur) var(--ease-spring), background-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out);
+}
+
+.contact-container .contact-card:hover .icon-container {
+  transform: scale(1.08) rotate(-4deg);
+  background: var(--brand-500);
+  color: #fff;
+}
+
+.contact-container .contact-card h3 {
+  font-size: 1.1rem;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.contact-container .contact-card p,
+.contact-container .contact-details p {
+  color: var(--text-muted);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.contact-container .contact-card.phone .contact-details p,
+.contact-container .contact-card.email .contact-details p {
+  color: var(--brand-700);
+  font-weight: 600;
+}
+
+.contact-container .map-container {
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  background: var(--surface-2);
+  line-height: 0;
+}
+
+.contact-container .map-container iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+@media (max-width: 600px) {
+  .contact-container {
+    margin-top: 100px;
+    margin-bottom: 48px;
+  }
+
+  .contact-container .contact-cards {
+    gap: 14px;
+  }
+
+  .contact-container .contact-card {
+    padding: 22px 18px;
+  }
+
+  .contact-container .map-container iframe {
+    height: 300px;
+  }
+}

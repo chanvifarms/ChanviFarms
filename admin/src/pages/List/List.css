@@ -1,0 +1,298 @@
+/* ---------- Header & toolbar ---------- */
+.list .list-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.list-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px;
+    margin-bottom: 16px;
+}
+
+.list .search-bar {
+    position: relative;
+    flex: 1 1 260px;
+    min-width: 0;
+}
+
+.list .search-bar .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    pointer-events: none;
+}
+
+.list .search-bar .input {
+    padding-left: 38px;
+    padding-right: 38px;
+}
+
+.search-clear {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-muted);
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.search-clear:hover {
+    background: var(--surface-2);
+    color: var(--text);
+}
+
+.list .filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.list .filters .select {
+    width: auto;
+    min-width: 150px;
+    text-transform: capitalize;
+}
+
+/* ---------- Table ---------- */
+.list-card {
+    position: relative;
+    overflow: hidden;
+    transition: opacity 200ms ease;
+}
+
+.list-card.is-refreshing .list-table-inner {
+    opacity: .6;
+    pointer-events: none;
+}
+
+.list-table {
+    max-height: calc(100vh - var(--navbar-h) - 230px);
+    min-height: 240px;
+    border-radius: 0;
+}
+
+.list-table-inner {
+    min-width: 860px;
+    transition: opacity 200ms ease;
+}
+
+.list-table-format {
+    display: grid;
+    grid-template-columns: 64px 1.4fr 1fr 2fr 130px 96px;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    transition: background-color 150ms ease;
+}
+
+.list-table-format:last-child {
+    border-bottom: 0;
+}
+
+.list-table-format:not(.title):hover {
+    background: var(--brand-50);
+}
+
+.list-table-format.title {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding-top: 11px;
+    padding-bottom: 11px;
+    background: var(--surface-2);
+    box-shadow: 0 1px 0 var(--border);
+}
+
+.list-table-format.title p {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.list-table-format.title .actions-head {
+    text-align: right;
+}
+
+.list-table-format.editing {
+    background: var(--brand-50);
+    align-items: start;
+}
+
+.list-table-format.disabled .item-name,
+.list-table-format.disabled .item-category {
+    color: var(--text-muted);
+}
+
+.list-table-format img {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+}
+
+.list-table-format img.grayscale {
+    filter: grayscale(1);
+    opacity: .75;
+}
+
+.list-table-format p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--text);
+}
+
+.list-table-format .item-name {
+    font-weight: 500;
+}
+
+.list-table-format .item-category {
+    color: var(--text-muted);
+}
+
+.edit-name-input.input {
+    min-height: 38px;
+}
+
+/* quantity badges */
+.quantity-prices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.quantity-price-badge {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.quantity-price-badge .qty {
+    color: var(--text-muted);
+}
+
+.quantity-price-badge .price {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.quantity-price-badge .market-price {
+    color: var(--text-muted);
+    text-decoration: line-through;
+    font-size: 0.75rem;
+}
+
+/* inline price editor */
+.edit-prices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+}
+
+.price-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.price-row label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.price-inputs {
+    display: flex;
+    gap: 6px;
+    animation: fade-up 200ms var(--ease-out) both;
+}
+
+.price-inputs .input {
+    min-height: 32px;
+    padding: 5px 8px;
+    font-size: 0.82rem;
+    min-width: 0;
+}
+
+.status-selector .select {
+    min-height: 36px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    font-size: 0.85rem;
+}
+
+/* row actions */
+.list .actions {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end;
+}
+
+.list .icon-btn.edit-btn:hover {
+    background: var(--info-50);
+    color: var(--info-700);
+}
+
+.list .icon-btn.remove-btn:hover,
+.list .icon-btn.cancel-btn:hover {
+    background: var(--danger-50);
+    color: var(--danger-700);
+}
+
+.list .icon-btn.save-btn {
+    background: var(--brand-500);
+    color: #fff;
+}
+
+.list .icon-btn.save-btn:hover {
+    background: var(--brand-600);
+}
+
+.list .icon-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+    .list-table {
+        max-height: none;
+    }
+    .list .filters {
+        width: 100%;
+    }
+    .list .filters .select {
+        flex: 1 1 140px;
+        min-width: 0;
+    }
+}
