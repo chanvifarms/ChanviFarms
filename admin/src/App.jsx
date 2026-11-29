@@ -9,6 +9,8 @@ import 'react-toastify/dist/ReactToastify.css';
 import { getAdminAuth } from './auth';
 
 // Route-level code splitting: each page is downloaded only when first visited.
+const Dashboard = lazy(() => import('./pages/Dashboard/Dashboard'))
+const Customers = lazy(() => import('./pages/Customers/Customers'))
 const Add = lazy(() => import('./pages/Add/Add'))
 const List = lazy(() => import('./pages/List/List'))
 const Boxes = lazy(() => import('./pages/Boxes/Boxes'))
@@ -53,13 +55,15 @@ const App = () => {
             </Suspense>
           )
         } />
-        <Route path="/" element={<Navigate to={auth?.isAuthenticated ? "/list" : "/login"} replace />} />
+        <Route path="/" element={<Navigate to={auth?.isAuthenticated ? "/dashboard" : "/login"} replace />} />
 
         <Route element={
           <ProtectedRoute>
             <AuthenticatedLayout />
           </ProtectedRoute>
         }>
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/customers" element={<Customers />} />
           <Route path="/add" element={<Add />} />
           <Route path="/list" element={<List />} />
           <Route path="/boxes" element={<Boxes />} />

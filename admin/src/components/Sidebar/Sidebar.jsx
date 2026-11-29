@@ -1,13 +1,15 @@
 import './Sidebar.css'
 import { NavLink, useLocation } from 'react-router-dom'
-import { FaList, FaPlus, FaShoppingBag, FaBox, FaUtensils, FaConciergeBell } from 'react-icons/fa'
+import { FaList, FaPlus, FaShoppingBag, FaBox, FaUtensils, FaConciergeBell, FaChartPie, FaUsers } from 'react-icons/fa'
 
 // `match` lists every path that should highlight the link; `short` is the label used in the phone tab bar.
 const links = [
+  { to: '/dashboard', label: 'Dashboard', short: 'Home', Icon: FaChartPie },
   { to: '/add', label: 'Add Items', short: 'Add', Icon: FaPlus },
   { to: '/list', label: 'List Items', short: 'Items', Icon: FaList },
   { to: '/boxes', label: 'Boxes', short: 'Boxes', Icon: FaBox },
   { to: '/orders', label: 'Orders', short: 'Orders', Icon: FaShoppingBag },
+  { to: '/customers', label: 'Customers', short: 'Users', Icon: FaUsers },
   { to: '/tiffins', label: 'Tiffins', short: 'Tiffins', Icon: FaUtensils, match: ['/tiffins', '/tiffin-settings'] },
   { to: '/tiffin-orders', label: 'Tiffin Orders', short: 'T-Orders', Icon: FaConciergeBell },
 ]

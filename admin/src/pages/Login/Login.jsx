@@ -29,7 +29,7 @@ const Login = () => {
     try {
       await loginAdmin(email.trim(), password);
       toast.success('Login successful!');
-      navigate('/list', { replace: true });
+      navigate('/dashboard', { replace: true });
     } catch (error) {
       toast.error(error.response?.data?.message || 'Unable to log in. Please try again.');
       setSubmitting(false);
