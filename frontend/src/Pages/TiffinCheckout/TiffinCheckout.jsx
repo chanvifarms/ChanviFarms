@@ -46,7 +46,6 @@ const loadRazorpayScript = () =>
 const PAYMENT_OPTIONS = [
   { value: 'COD', icon: 'fa-money-bill-wave', title: (f) => (f === 'pickup' ? 'Pay at pickup' : 'Cash on delivery'), desc: (f) => (f === 'pickup' ? 'Pay in cash or UPI when you collect your tiffin.' : 'Pay in cash or UPI when your tiffin arrives.') },
   { value: 'Online', icon: 'fa-credit-card', title: () => 'Pay online (Razorpay)', desc: () => 'UPI, cards, netbanking and wallets — secured by Razorpay.' },
-  { value: 'WHATSAPP_PAY', icon: 'fa-whatsapp', brand: true, title: () => 'WhatsApp Pay', desc: () => 'We open WhatsApp with your order so you can pay by UPI.' },
 ]
 
 const TiffinCheckout = ({ setShowLogin }) => {
@@ -91,7 +90,9 @@ const TiffinCheckout = ({ setShowLogin }) => {
   const mode = fulfilmentOptions.includes(fulfilment) ? fulfilment : fulfilmentOptions[0] || 'pickup'
 
   const deliveryFee = mode === 'delivery' ? Number(settings.deliveryFee) || 0 : 0
-  const total = Math.round((subtotal + deliveryFee) * 100) / 100
+  // Parcel/packing charge, once per order (pickup and delivery); admin-editable
+  const parcelCharge = Math.max(0, Number(settings.parcelCharge ?? 10) || 0)
+  const total = Math.round((subtotal + deliveryFee + parcelCharge) * 100) / 100
   const minOrder = Number(settings.minOrderAmount) || 0
   const belowMin = minOrder > 0 && subtotal < minOrder
   const isOpen = !!ordering?.isOpen
@@ -310,10 +311,7 @@ const TiffinCheckout = ({ setShowLogin }) => {
         await openRazorpay(data, contactInfo)
         return
       }
-      if (payment === 'WHATSAPP_PAY' && data.whatsappUrl) {
-        window.open(data.whatsappUrl, '_blank', 'noopener')
-      }
-      finishSuccess({ orderNumber: data.orderNumber, method: payment, fulfilment: mode, amount: total, whatsappUrl: data.whatsappUrl })
+      finishSuccess({ orderNumber: data.orderNumber, method: payment, fulfilment: mode, amount: total })
       setPlacing(false)
     } catch (err) {
       setPlacing(false)
@@ -638,6 +636,7 @@ const TiffinCheckout = ({ setShowLogin }) => {
             <div><span>Subtotal</span><span>{formatINR(subtotal)}</span></div>
             {mode === 'delivery' && <div><span>Delivery fee</span><span>{deliveryFee ? formatINR(deliveryFee) : 'Free'}</span></div>}
             {mode === 'pickup' && <div><span>Store pickup</span><span>Free</span></div>}
+            {parcelCharge > 0 && <div><span>Parcel</span><span>{formatINR(parcelCharge)}</span></div>}
           </div>
           <div className="tf-sum-total">
             <span>Total</span>
@@ -697,7 +696,6 @@ const SuccessScreen = ({ data }) => {
   const methodText = {
     COD: data.fulfilment === 'pickup' ? 'Pay when you pick it up.' : 'Pay when your tiffin arrives.',
     Online: 'Payment received — thank you!',
-    WHATSAPP_PAY: 'Complete the UPI payment on WhatsApp to confirm your order.',
   }[data.method]
 
   return (
@@ -713,11 +711,6 @@ const SuccessScreen = ({ data }) => {
         <p>
           {data.fulfilment === 'pickup' ? 'We will have it ready for pickup.' : 'We will deliver it fresh to your door.'} {methodText}
         </p>
-        {data.method === 'WHATSAPP_PAY' && data.whatsappUrl && (
-          <a href={data.whatsappUrl} target="_blank" rel="noopener noreferrer" className="tf-wa-btn">
-            <i className="fab fa-whatsapp" aria-hidden="true"></i> Open WhatsApp to pay
-          </a>
-        )}
         <div className="tf-success-actions">
           <Link to="/tiffins/orders" className="btn-primary">
             <i className="fas fa-receipt" aria-hidden="true"></i> View my tiffin orders
@@ -734,7 +727,6 @@ SuccessScreen.propTypes = {
     orderNumber: PropTypes.string,
     method: PropTypes.string,
     fulfilment: PropTypes.string,
-    whatsappUrl: PropTypes.string,
   }).isRequired,
 }
 

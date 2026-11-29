@@ -61,6 +61,7 @@ const TiffinOrderCard = ({ order, busy, isNew, showDate, onStatus, onCancel, onP
       <div className="to-totals">
         <div><span>Subtotal</span><span>{formatINR(order.subtotal)}</span></div>
         {isDelivery && <div><span>Delivery fee</span><span>{order.deliveryFee ? formatINR(order.deliveryFee) : 'Free'}</span></div>}
+        {order.parcelCharge > 0 && <div><span>Parcel</span><span>{formatINR(order.parcelCharge)}</span></div>}
         <div className="to-total"><span>Total</span><span>{formatINR(order.amount)}</span></div>
       </div>
 
@@ -168,6 +169,7 @@ TiffinOrderCard.propTypes = {
     })).isRequired,
     subtotal: PropTypes.number,
     deliveryFee: PropTypes.number,
+    parcelCharge: PropTypes.number,
     amount: PropTypes.number,
     fulfilment: PropTypes.string,
     slot: PropTypes.string,

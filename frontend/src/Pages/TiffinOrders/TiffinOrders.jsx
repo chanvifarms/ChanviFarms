@@ -173,6 +173,7 @@ const OrderCard = ({ order }) => {
         <div className="to-totals">
           <div><span>Subtotal</span><span>{formatINR(order.subtotal)}</span></div>
           {order.fulfilment === 'delivery' && <div><span>Delivery fee</span><span>{order.deliveryFee ? formatINR(order.deliveryFee) : 'Free'}</span></div>}
+          {order.parcelCharge > 0 && <div><span>Parcel</span><span>{formatINR(order.parcelCharge)}</span></div>}
           <div className="to-grand"><span>Total</span><strong>{formatINR(order.amount)}</strong></div>
         </div>
       </div>

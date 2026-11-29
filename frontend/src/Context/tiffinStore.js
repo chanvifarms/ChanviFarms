@@ -18,6 +18,7 @@ export const FALLBACK_SETTINGS = {
   deliveryEnabled: true,
   pickupEnabled: true,
   deliveryFee: 40,
+  parcelCharge: 10,
   minOrderAmount: 0,
   pickupAddress: 'Chanvi Farms, Rooftop, HSR Layout, 22nd Main Road, Bengaluru – 560102',
   storeTimings: '7:00 AM - 10:00 PM (All Days)',

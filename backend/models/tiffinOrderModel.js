@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 
 export const TIFFIN_ORDER_STATUSES = [
-    "pending",          // created, waiting for online/WhatsApp payment
+    "pending",          // created, waiting for online payment
     "confirmed",
     "preparing",
     "ready",            // ready for pickup / dispatch
@@ -28,6 +28,7 @@ const tiffinOrderSchema = new mongoose.Schema(
         ],
         subtotal: { type: Number, required: true },
         deliveryFee: { type: Number, default: 0 },
+        parcelCharge: { type: Number, default: 0 },
         amount: { type: Number, required: true },
         fulfilment: { type: String, enum: ["delivery", "pickup"], required: true },
         slot: { type: String, default: "" }, // ordering window label, e.g. "Breakfast"
@@ -50,6 +51,7 @@ const tiffinOrderSchema = new mongoose.Schema(
         },
         notes: { type: String, default: "", maxlength: 500 },
         payment: {
+            // WHATSAPP_PAY kept only so older orders still validate; new orders cannot use it
             method: { type: String, enum: ["COD", "Online", "WHATSAPP_PAY"], required: true },
             status: {
                 type: String,

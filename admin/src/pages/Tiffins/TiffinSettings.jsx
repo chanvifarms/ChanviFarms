@@ -16,6 +16,7 @@ const toForm = (s) => ({
   deliveryEnabled: Boolean(s.deliveryEnabled),
   pickupEnabled: Boolean(s.pickupEnabled),
   deliveryFee: String(s.deliveryFee ?? 0),
+  parcelCharge: String(s.parcelCharge ?? 10),
   minOrderAmount: String(s.minOrderAmount ?? 0),
   pickupAddress: s.pickupAddress || '',
   storeTimings: s.storeTimings || '',
@@ -34,6 +35,7 @@ const toPayload = (f) => ({
   deliveryEnabled: f.deliveryEnabled,
   pickupEnabled: f.pickupEnabled,
   deliveryFee: Number(f.deliveryFee),
+  parcelCharge: Number(f.parcelCharge),
   minOrderAmount: Number(f.minOrderAmount),
   pickupAddress: f.pickupAddress.trim(),
   storeTimings: f.storeTimings.trim(),
@@ -78,6 +80,8 @@ const validate = (f) => {
   if (!f.deliveryEnabled && !f.pickupEnabled) e.fulfilment = 'Enable at least one of delivery or pickup';
   const fee = Number(f.deliveryFee);
   if (f.deliveryFee === '' || !Number.isFinite(fee) || fee < 0) e.deliveryFee = 'Enter 0 or more';
+  const parcel = Number(f.parcelCharge);
+  if (f.parcelCharge === '' || !Number.isFinite(parcel) || parcel < 0) e.parcelCharge = 'Enter 0 or more';
   const min = Number(f.minOrderAmount);
   if (f.minOrderAmount === '' || !Number.isFinite(min) || min < 0) e.minOrderAmount = 'Enter 0 or more';
   if (f.pickupEnabled && !f.pickupAddress.trim()) e.pickupAddress = 'Pickup address is required when pickup is on';
@@ -381,6 +385,22 @@ const TiffinSettings = () => {
                 {errors.minOrderAmount
                   ? <span className="field-error">{errors.minOrderAmount}</span>
                   : <span className="field-hint">0 means no minimum</span>}
+              </label>
+            </div>
+            <div className="two-col">
+              <label className="field">
+                <span className="label">Parcel charge (₹)</span>
+                <input
+                  type="number"
+                  min="0"
+                  inputMode="decimal"
+                  className={`input${errors.parcelCharge ? ' has-error' : ''}`}
+                  value={form.parcelCharge}
+                  onChange={(e) => set('parcelCharge', e.target.value)}
+                />
+                {errors.parcelCharge
+                  ? <span className="field-error">{errors.parcelCharge}</span>
+                  : <span className="field-hint">Added once per tiffin order (pickup and delivery). 0 turns it off.</span>}
               </label>
             </div>
             <label className="field">

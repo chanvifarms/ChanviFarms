@@ -15,7 +15,6 @@ const getRazorpay = () => {
     return razorpay;
 };
 
-const WHATSAPP_NUMBER = process.env.STORE_WHATSAPP_NUMBER || "919900088164";
 const round2 = (n) => Math.round(n * 100) / 100;
 const shortId = (id) => `T-${id.toString().slice(-6).toUpperCase()}`;
 
@@ -37,7 +36,7 @@ export const allowedNextStatuses = (order) => {
 /**
  * POST /api/tiffin-order/place (customer)
  * body: { items: [{ tiffinId, quantity }], fulfilment: "delivery"|"pickup",
- *         address?: {...}, contact?: { name, phone }, notes?, paymentMethod: "COD"|"Online"|"WHATSAPP_PAY" }
+ *         address?: {...}, contact?: { name, phone }, notes?, paymentMethod: "COD"|"Online" }
  * Prices are always taken from the database, never from the client.
  */
 export const placeTiffinOrder = async (req, res) => {
@@ -51,7 +50,7 @@ export const placeTiffinOrder = async (req, res) => {
         if (!["delivery", "pickup"].includes(fulfilment)) return res.status(400).json({ success: false, message: "Choose delivery or pickup" });
         if (fulfilment === "delivery" && !settings.deliveryEnabled) return res.status(400).json({ success: false, message: "Delivery is not available right now" });
         if (fulfilment === "pickup" && !settings.pickupEnabled) return res.status(400).json({ success: false, message: "Pickup is not available right now" });
-        if (!["COD", "Online", "WHATSAPP_PAY"].includes(paymentMethod)) return res.status(400).json({ success: false, message: "Choose a payment method" });
+        if (!["COD", "Online"].includes(paymentMethod)) return res.status(400).json({ success: false, message: "Choose a payment method" });
 
         // Merge duplicate lines and validate quantities
         const qtyById = new Map();
@@ -78,7 +77,8 @@ export const placeTiffinOrder = async (req, res) => {
             return res.status(400).json({ success: false, message: `Minimum tiffin order is ₹${settings.minOrderAmount}` });
         }
         const deliveryFee = fulfilment === "delivery" ? settings.deliveryFee : 0;
-        const amount = round2(subtotal + deliveryFee);
+        const parcelCharge = Math.max(0, Number(settings.parcelCharge ?? 10) || 0); // once per order
+        const amount = round2(subtotal + deliveryFee + parcelCharge);
 
         const user = await userModel.findById(req.userId).lean();
         if (!user) return res.status(404).json({ success: false, message: "User not found" });
@@ -101,12 +101,12 @@ export const placeTiffinOrder = async (req, res) => {
         const order = new tiffinOrderModel({
             userId: req.userId,
             items: orderItems,
-            subtotal, deliveryFee, amount, fulfilment,
+            subtotal, deliveryFee, parcelCharge, amount, fulfilment,
             slot: ordering.currentWindow,
             contact: orderContact,
             address: orderAddress,
             notes: String(notes || "").slice(0, 500),
-            payment: { method: paymentMethod, status: paymentMethod === "COD" ? "pending" : paymentMethod === "WHATSAPP_PAY" ? "awaiting_confirmation" : "pending" },
+            payment: { method: paymentMethod, status: "pending" },
             status: paymentMethod === "COD" ? "confirmed" : "pending",
         });
         order.orderNumber = shortId(order._id);
@@ -114,21 +114,6 @@ export const placeTiffinOrder = async (req, res) => {
 
         if (paymentMethod === "COD") {
             return res.json({ success: true, message: "Tiffin order placed!", orderId: order._id, orderNumber: order.orderNumber });
-        }
-
-        if (paymentMethod === "WHATSAPP_PAY") {
-            const lines = orderItems.map((i, n) => `${n + 1}. ${i.name} × ${i.quantity} = ₹${(i.price * i.quantity).toFixed(2)}`).join("\n");
-            const where = fulfilment === "delivery"
-                ? `📍 *Delivery:*\n${orderAddress.street}\n${orderAddress.city || ""} ${orderAddress.zipcode || ""}`
-                : `🏪 *Pickup:* ${settings.pickupAddress}`;
-            const msg = `*Tiffin Order ${order.orderNumber}*\n\n💰 *Total: ₹${amount.toFixed(2)}*\n\n📋 *Items:*\n${lines}\n` +
-                (deliveryFee ? `Delivery fee: ₹${deliveryFee}\n` : "") +
-                `\n👤 ${orderContact.name} (${orderContact.phone})\n${where}\n\nPlease share the UPI payment for this order.`;
-            return res.json({
-                success: true, message: "Order placed. Complete payment on WhatsApp.",
-                orderId: order._id, orderNumber: order.orderNumber,
-                whatsappUrl: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,
-            });
         }
 
         // Online (Razorpay)

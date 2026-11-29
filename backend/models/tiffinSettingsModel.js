@@ -18,6 +18,7 @@ const tiffinSettingsSchema = new mongoose.Schema(
         deliveryEnabled: { type: Boolean, default: true },
         pickupEnabled: { type: Boolean, default: true },
         deliveryFee: { type: Number, default: 40, min: 0 },
+        parcelCharge: { type: Number, default: 10, min: 0 }, // per tiffin order (pickup + delivery)
         minOrderAmount: { type: Number, default: 0, min: 0 },
         pickupAddress: { type: String, default: "Chanvi Farms, Rooftop, HSR Layout, 22nd Main Road, Bengaluru - 560102" },
         storeTimings: { type: String, default: "7:00 AM - 10:00 PM (All Days)" },

@@ -18,6 +18,7 @@ const publicSettings = (s) => ({
     deliveryEnabled: s.deliveryEnabled,
     pickupEnabled: s.pickupEnabled,
     deliveryFee: s.deliveryFee,
+    parcelCharge: s.parcelCharge ?? 10,
     minOrderAmount: s.minOrderAmount,
     pickupAddress: s.pickupAddress,
     storeTimings: s.storeTimings,
@@ -184,7 +185,7 @@ export const updateSettings = async (req, res) => {
     try {
         const settings = await getSettingsDoc();
         const b = req.body || {};
-        const allowed = ["acceptingOrders", "deliveryEnabled", "pickupEnabled", "deliveryFee", "minOrderAmount",
+        const allowed = ["acceptingOrders", "deliveryEnabled", "pickupEnabled", "deliveryFee", "parcelCharge", "minOrderAmount",
             "pickupAddress", "storeTimings", "produceTimings", "mapsUrl", "reviewUrl", "orderingWindows"];
         for (const key of allowed) if (b[key] !== undefined) settings[key] = b[key];
 
@@ -198,7 +199,11 @@ export const updateSettings = async (req, res) => {
         await settings.save();
         res.json({ success: true, message: "Settings saved", data: settings, ordering: getOrderingStatus(settings) });
     } catch (err) {
-        const msg = err.name === "ValidationError" ? "Times must be in HH:MM 24-hour format (e.g. 07:00, 18:30, 24:00)" : "Could not save settings";
+        const amountFields = ["deliveryFee", "parcelCharge", "minOrderAmount"];
+        const badAmount = err.name === "ValidationError" && Object.keys(err.errors || {}).some((k) => amountFields.includes(k));
+        const msg = err.name !== "ValidationError" ? "Could not save settings"
+            : badAmount ? "Delivery fee, parcel charge and minimum order must be 0 or more"
+            : "Times must be in HH:MM 24-hour format (e.g. 07:00, 18:30, 24:00)";
         res.status(err.name === "ValidationError" ? 400 : 500).json({ success: false, message: msg });
     }
 };

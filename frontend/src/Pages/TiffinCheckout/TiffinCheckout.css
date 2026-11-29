@@ -564,21 +564,6 @@
   letter-spacing: 0.02em;
 }
 
-.tf-wa-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 11px 20px;
-  border-radius: var(--radius-full);
-  background: #25d366;
-  color: #fff;
-  font-weight: 700;
-}
-
-.tf-wa-btn:hover {
-  background: #1fb857;
-}
-
 .tf-success-actions {
   display: flex;
   flex-direction: column;
