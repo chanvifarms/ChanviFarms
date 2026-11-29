@@ -29,7 +29,11 @@ if (!existsSync(resolve(adminDir, "package.json"))) {
 }
 
 console.log("[build-admin] installing admin dependencies...");
-run(existsSync(resolve(adminDir, "package-lock.json")) ? "ci --no-audit --no-fund" : "install --no-audit --no-fund");
+// `npm ci` deletes node_modules first, which fails on Windows while a dev
+// server holds its files; reuse an existing install, else do a clean one.
+const hasModules = existsSync(resolve(adminDir, "node_modules"));
+const hasLock = existsSync(resolve(adminDir, "package-lock.json"));
+run(!hasModules && hasLock ? "ci --no-audit --no-fund" : "install --no-audit --no-fund");
 
 console.log("[build-admin] building admin...");
 run("run build");

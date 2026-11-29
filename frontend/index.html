@@ -2,6 +2,18 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // The admin panel lives at /admin/. If the host serves this store page
+      // for an admin sub-page (e.g. refreshing /admin/tiffins without an
+      // /admin/* rewrite), hand the path to the admin app instead.
+      (function () {
+        var p = location.pathname;
+        if (p === '/admin' || p.indexOf('/admin/') === 0) {
+          var rest = p.slice('/admin'.length) || '/';
+          location.replace('/admin/?redirect=' + encodeURIComponent(rest + location.search + location.hash));
+        }
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/chanvi-favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
