@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 import './List.css';
 import axios from 'axios';
 import { imageUrl } from '../../utils/imageUrl';
@@ -14,6 +16,32 @@ const List = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  // New image picked while editing (uploaded to Cloudinary on save)
+  const [newImage, setNewImage] = useState(null);
+  const [newImagePreview, setNewImagePreview] = useState('');
+
+  useEffect(() => () => { if (newImagePreview) URL.revokeObjectURL(newImagePreview); }, [newImagePreview]);
+
+  const clearNewImage = () => {
+    setNewImage(null);
+    setNewImagePreview('');
+  };
+
+  const handleImagePick = (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      toast.error('Please choose an image file (PNG, JPG or WEBP)');
+      return;
+    }
+    if (file.size > MAX_IMAGE_BYTES) {
+      toast.error('Image must be 5MB or smaller');
+      return;
+    }
+    setNewImage(file);
+    setNewImagePreview(URL.createObjectURL(file));
+  };
   const [filters, setFilters] = useState({
     category: 'all',
     status: 'all'
@@ -75,23 +103,35 @@ const List = () => {
     }
   };
 
-  const updateFood = async (id, updates) => {
+  const updateFood = async (id, updates, imageFile) => {
     try {
-      const response = await axios.post(url + "/api/food/update", { id, ...updates });
+      let body = { id, ...updates };
+      if (imageFile) {
+        // Multipart so the backend can upload the new image to Cloudinary
+        body = new FormData();
+        body.append('id', id);
+        Object.entries(updates).forEach(([key, value]) => {
+          body.append(key, typeof value === 'object' ? JSON.stringify(value) : value);
+        });
+        body.append('image', imageFile);
+      }
+      const response = await axios.post(url + "/api/food/update", body);
       if (response.data.success) {
         toast.success("Item updated successfully");
         setEditingItem(null);
+        clearNewImage();
         fetchList();
       } else {
         toast.error(response.data.message || "Failed to update item");
       }
     } catch (error) {
       console.error("Error updating food:", error);
-      toast.error("Error updating item");
+      toast.error(error.response?.data?.message || "Error updating item");
     }
   };
 
   const handleEdit = (item) => {
+    clearNewImage();
     setEditingItem({
       ...item,
       name: item.name,
@@ -125,7 +165,7 @@ const List = () => {
       marketPrices: editingItem.marketPrices,
       quantityOptions: editingItem.quantityOptions,
       status: editingItem.status
-    });
+    }, newImage);
   };
 
   const handleDelete = (id) => {
@@ -333,12 +373,29 @@ const List = () => {
             </div>
             {filteredList.map((item) => (
               <div key={item._id} className={`list-table-format ${item.status !== 'in-stock' ? 'disabled' : ''} ${editingItem?._id === item._id ? 'editing' : ''}`}>
-                <img
-                  src={imageUrl(item.image)}
-                  alt={item.name}
-                  loading="lazy"
-                  className={item.status !== 'in-stock' ? 'grayscale' : ''}
-                />
+                {editingItem?._id === item._id ? (
+                  <label className="edit-image" title="Change image">
+                    <img src={newImagePreview || imageUrl(item.image)} alt={item.name} />
+                    <span className="edit-image-overlay" aria-hidden="true">
+                      <i className="fas fa-camera" />
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp"
+                      onChange={handleImagePick}
+                      disabled={saving}
+                      aria-label={`Change image for ${item.name}`}
+                    />
+                    {newImage && <span className="edit-image-badge">New</span>}
+                  </label>
+                ) : (
+                  <img
+                    src={imageUrl(item.image)}
+                    alt={item.name}
+                    loading="lazy"
+                    className={item.status !== 'in-stock' ? 'grayscale' : ''}
+                  />
+                )}
                 {editingItem?._id === item._id ? (
                   <input
                     type="text"
@@ -462,7 +519,7 @@ const List = () => {
                         {saving ? <span className="spinner" aria-hidden="true" /> : <i className="fas fa-check"></i>}
                       </button>
                       <button
-                        onClick={() => setEditingItem(null)}
+                        onClick={() => { setEditingItem(null); clearNewImage(); }}
                         className="icon-btn cancel-btn"
                         title="Cancel"
                         aria-label="Cancel editing"

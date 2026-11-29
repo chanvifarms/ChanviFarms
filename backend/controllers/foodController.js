@@ -11,6 +11,36 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // Images are either a Cloudinary URL (new) or a filename in /uploads (old)
 const isRemote = (img) => /^https?:\/\//.test(img || '');
 
+// Store an uploaded file: Cloudinary when the upload came in memory,
+// otherwise (local dev disk storage) the saved filename.
+const storeUploadedImage = async (file) => {
+    if (file.buffer) {
+        const { url, publicId } = await uploadImage(file.buffer, 'products');
+        return { image: url, imagePublicId: publicId };
+    }
+    return { image: file.filename, imagePublicId: '' };
+};
+
+// Remove a product image from Cloudinary or local disk; never throws
+const removeStoredImage = async (image, publicId) => {
+    try {
+        if (isRemote(image)) {
+            await deleteImage(publicId);
+        } else if (image) {
+            const imagePath = path.join(__dirname, '../uploads', path.basename(image));
+            if (fs.existsSync(imagePath)) fs.unlinkSync(imagePath);
+        }
+    } catch (error) {
+        console.error('Error deleting product image:', error.message);
+    }
+};
+
+// Multipart forms send objects as JSON strings
+const parseJsonField = (value) => {
+    if (typeof value !== 'string') return value;
+    try { return JSON.parse(value); } catch { return undefined; }
+};
+
 // Parse JSON fields from form data
 const addFood = async (req, res) => {
     try {
@@ -69,13 +99,17 @@ const addFood = async (req, res) => {
             });
         }
 
-        let image = req.file.filename;
-        let imagePublicId = '';
-        if (req.file.buffer) {
-            const uploaded = await uploadImage(req.file.buffer, 'products');
-            image = uploaded.url;
-            imagePublicId = uploaded.publicId;
+        let stored;
+        try {
+            stored = await storeUploadedImage(req.file);
+        } catch (error) {
+            console.error('Product image upload failed:', error.message);
+            return res.status(502).json({
+                success: false,
+                message: "Image upload failed. Please try again."
+            });
         }
+        const { image, imagePublicId } = stored;
 
         const food = new foodModel({
             name,
@@ -89,7 +123,13 @@ const addFood = async (req, res) => {
             imagePublicId
         });
 
-        await food.save();
+        try {
+            await food.save();
+        } catch (error) {
+            // Don't leave an orphaned upload behind
+            await removeStoredImage(image, imagePublicId);
+            throw error;
+        }
 
         return res.status(201).json({
             success: true,
@@ -167,18 +207,10 @@ const deleteFood = async (req, res) => {
             });
         }
 
-        // Delete image (Cloudinary or local file)
-        try {
-            if (isRemote(food.image)) await deleteImage(food.imagePublicId);
-            const imagePath = isRemote(food.image) ? null : path.join(__dirname, '../uploads', food.image);
-            if (imagePath && fs.existsSync(imagePath)) {
-                fs.unlinkSync(imagePath);
-            }
-        } catch (error) {
-            console.error('Error deleting image file:', error);
-        }
-
         await foodModel.findByIdAndDelete(id);
+
+        // Delete image (Cloudinary or local file) once the product is gone
+        await removeStoredImage(food.image, food.imagePublicId);
 
         return res.json({
             success: true,
@@ -197,7 +229,6 @@ const deleteFood = async (req, res) => {
 const updateFood = async (req, res) => {
     try {
         const { id } = req.body;
-        const updates = req.body;
 
         if (!mongoose.Types.ObjectId.isValid(id)) {
             return res.status(400).json({
@@ -214,24 +245,42 @@ const updateFood = async (req, res) => {
             });
         }
 
-        // Handle image update
+        // Only these fields can be edited; objects may arrive as JSON strings (multipart)
+        const updates = {};
+        for (const key of ['name', 'description', 'category', 'status']) {
+            if (typeof req.body[key] === 'string' && req.body[key].trim()) updates[key] = req.body[key].trim();
+        }
+        for (const key of ['prices', 'marketPrices', 'quantityOptions']) {
+            const value = parseJsonField(req.body[key]);
+            if (value && typeof value === 'object') updates[key] = value;
+        }
+
+        // New image: upload first, swap it in, then remove the old one
         if (req.file) {
             try {
-                const oldImagePath = path.join(__dirname, '../uploads', food.image);
-                if (fs.existsSync(oldImagePath)) {
-                    fs.unlinkSync(oldImagePath);
-                }
-                updates.image = req.file.filename;
+                Object.assign(updates, await storeUploadedImage(req.file));
             } catch (error) {
-                console.error('Error handling image update:', error);
+                console.error('Product image upload failed:', error.message);
+                return res.status(502).json({
+                    success: false,
+                    message: "Image upload failed. Please try again."
+                });
             }
         }
 
-        const updatedFood = await foodModel.findByIdAndUpdate(
-            id,
-            { $set: updates },
-            { new: true, runValidators: true }
-        );
+        let updatedFood;
+        try {
+            updatedFood = await foodModel.findByIdAndUpdate(
+                id,
+                { $set: updates },
+                { new: true, runValidators: true }
+            );
+        } catch (error) {
+            if (req.file) await removeStoredImage(updates.image, updates.imagePublicId);
+            throw error;
+        }
+
+        if (req.file) await removeStoredImage(food.image, food.imagePublicId);
 
         return res.json({
             success: true,

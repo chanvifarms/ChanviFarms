@@ -28,8 +28,20 @@ const upload = multer({
     }
 })
 
-// Cloudinary (memory upload) when configured, otherwise the old disk storage
+// Hosted servers (Render) have a disk that is wiped on every deploy/restart,
+// so product images must go to Cloudinary there. Local dev without
+// Cloudinary keys still falls back to backend/uploads.
+const isHosted = () => Boolean(process.env.RENDER) || process.env.NODE_ENV === "production";
+
+// Cloudinary (memory upload) when configured; disk only for local dev.
+// Non-multipart (JSON) requests pass straight through multer untouched.
 const productImage = (req, res, next) => {
+    if (!isCloudinaryConfigured() && isHosted() && req.is("multipart/form-data")) {
+        return res.status(503).json({
+            success: false,
+            message: "Image uploads are not configured on the server. Set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET.",
+        });
+    }
     const mw = isCloudinaryConfigured() ? imageUpload.single("image") : upload.single("image");
     mw(req, res, (err) => handleUploadErrors(err, req, res, next));
 };
@@ -37,6 +49,6 @@ const productImage = (req, res, next) => {
 foodRouter.post("/add", adminAuth, productImage, addFood);
 foodRouter.get("/list", listFood);
 foodRouter.post("/delete", adminAuth, deleteFood);
-foodRouter.post("/update", adminAuth, updateFood);
+foodRouter.post("/update", adminAuth, productImage, updateFood);
 
 export default foodRouter;
